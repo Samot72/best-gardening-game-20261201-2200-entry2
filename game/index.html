@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bramblewick Garden — a Bloomtide gardening game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <p id="hint">Plant seeds, water the beds, harvest ripe crops and sell them at the stall — one 28-day Bloomtide season in the village of Bramblewick.</p>
+  <div id="errlog" hidden></div>
+</main>
+<script>
+  window.addEventListener('error', function (ev) {
+    var box = document.getElementById('errlog');
+    if (box) box.textContent += String(ev.message || ev.error) + '\n';
+  });
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
